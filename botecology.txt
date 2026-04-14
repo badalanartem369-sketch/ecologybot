@@ -1,0 +1,55 @@
+import telebot
+import time
+import random
+
+TOKEN = 'YOURTOKENBOT'
+
+bot = telebot.TeleBot(TOKEN)
+
+ECO_FACTS = [
+    "Один пластиковый пакет может разлагаться до 1000 лет.",
+    "Переработка одной алюминиевой банки экономит энергию для работы телевизора 3 часа.",
+    "Леса Амазонии производят около 20% кислорода Земли.",
+    "Каждые 60 секунд в мире вырубается площадь леса размером с футбольное поле.",
+    "Одна батарейка загрязняет 20 кв. метров почвы тяжёлыми металлами.",
+    "Океаны поглощают около 30% производимого нами CO₂.",
+    "Более 1 миллиона морских животных ежегодно погибают из‑за пластикового мусора.",
+    "Дерево за год поглощает около 22 кг углекислого газа.",
+    "80% загрязнения океана происходит с суши.",
+    "Экономия 1 литра воды в день = 365 литров в год на человека."
+]
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "Привет, я бот по экологии!")
+
+@bot.message_handler(commands=['problems'])
+def send_problems(message):
+    text = (
+        "Мы можем решить много проблем, таких как:\n"
+        "• загрязнение почвы\n"
+        "• загрязнение воздуха\n"
+        "• сокращение биоразнообразия\n"
+        "• вырубка лесов\n\n"
+        "Чтобы присоединиться к нам, посетите этот сайт: https://nia.eco/"
+    )
+    bot.reply_to(message, text)
+
+@bot.message_handler(commands=['factsecology'])
+def send_fact(message):
+    
+    fact = random.choice(ECO_FACTS)
+    bot.reply_to(message, f"🌎 Интересный факт:\n{fact}")
+
+def main():
+    while True:
+        try:
+            print("Бот запущен и ожидает сообщений...")
+            bot.polling(none_stop=True, interval=2, timeout=60)
+        except Exception as e:
+            print(f"Произошла ошибка: {e}")
+            print("Перезапуск бота через 10 секунд...")
+            time.sleep(10)
+
+if __name__ == '__main__':
+    main()
